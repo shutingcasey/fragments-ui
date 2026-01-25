@@ -138,6 +138,7 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 
+# Parcel created them and should not in git 
 dist/
 .parcel-cache/
 
