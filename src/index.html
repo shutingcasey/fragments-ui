@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <title>Fragments UI</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css" />
+    <link rel="stylesheet" href="./styles.css" />
     <script type="module" src="./app.js"></script>
   </head>
   <body>
@@ -18,6 +19,22 @@
 
     <section hidden id="user">
       <h2>Welcome <span class="username"></span>!</h2>
+      <p>Email: <span class="email"></span></p>
+    </section>
+
+    <section hidden id="createFragment">
+      <h2>Create Text Fragment</h2>
+      <form id="fragmentForm">
+        <label for="fragmentText">Fragment Content</label>
+        <textarea id="fragmentText" rows="6" placeholder="Type your text fragment here..."></textarea>
+        <button type="submit">Create Fragment</button>
+      </form>
+      <p id="statusMessage"></p>
+    </section>
+
+    <section hidden id="fragments">
+      <h2>Your Fragments</h2>
+      <pre id="fragmentList"></pre>
     </section>
   </body>
 </html>

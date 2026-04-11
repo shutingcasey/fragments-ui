@@ -9,7 +9,7 @@ const cognitoAuthConfig = {
   redirect_uri: process.env.OAUTH_SIGN_IN_REDIRECT_URL,
   post_logout_redirect_uri: process.env.OAUTH_SIGN_IN_REDIRECT_URL,
   response_type: 'code',
-  scope: 'phone openid email',
+  scope: 'openid email phone',
   // no revoke of "access token" (https://github.com/authts/oidc-client-ts/issues/262)
   revokeTokenTypes: ['refresh_token'],
   // no silent renew via "prompt=none" (https://github.com/authts/oidc-client-ts/issues/366)
@@ -35,9 +35,9 @@ function formatUser(user) {
     email: user.profile.email,
     idToken: user.id_token,
     accessToken: user.access_token,
-    authorizationHeaders: (type = 'application/json') => ({
-      'Content-Type': type,
+    authorizationHeaders: (contentType = 'application/json') => ({
       Authorization: `Bearer ${user.id_token}`,
+      'Content-Type': contentType,
     }),
   };
 }
